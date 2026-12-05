@@ -1,6 +1,6 @@
 services:
   postgres:
-    image: postgres:16-alpine
+    image: postgres:16-alpine@sha256:f2f98726820d0342055351c6e9d36e705f5bfffb3dd53ff556325114b08afb6d
     environment:
       POSTGRES_USER: zymo
       POSTGRES_PASSWORD: zymo
@@ -44,7 +44,7 @@ services:
   # integration. Profiled so the default dev loop (`task db:up`) doesn't
   # pull it; bring it up with `docker compose --profile apprise up -d`.
   apprise:
-    image: caronc/apprise:latest
+    image: caronc/apprise:latest@sha256:8a7654c329ce3821848b8052ba915bcf5a3e02dd3ce817c8fa1427fb60bdeae7
     profiles: ["apprise"]
     ports:
       - "8000:8000"
@@ -65,7 +65,7 @@ services:
   # SSRF guard blocks by default. Set APPRISE_ALLOWED_HOST_CIDRS on the
   # app service (see below) to permit it.
   gotify:
-    image: gotify/server:latest
+    image: gotify/server:latest@sha256:0d136716127ca81f2ffd451b9aaf98c3e9e335e50c0c16d5a49180b5a40468eb
     profiles: ["gotify"]
     ports:
       - "8001:80"
