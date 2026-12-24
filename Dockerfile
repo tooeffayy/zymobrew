@@ -1,10 +1,10 @@
-# syntax=docker/dockerfile:1
+# syntax=docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183
 
 # --- Web build ----------------------------------------------------------
 # Bun produces /web/dist, which the Go stage below copies into the
 # embed tree so //go:embed all:dist picks up the production bundle
 # instead of the .gitkeep-only placeholder shipped in git.
-FROM oven/bun:1-alpine AS web
+FROM oven/bun:1-alpine@sha256:7e147893b5d516a55e86dddb9e2613c9ff255533f43d88ae870f5fc86e897645 AS web
 WORKDIR /web
 
 # Copy the manifest first so the (slow) install step caches as long as
@@ -23,7 +23,7 @@ RUN bun run build
 # --- Go build -----------------------------------------------------------
 # go.mod pins 1.25.7; the Dockerfile must match or `go build` rejects
 # the module's go directive.
-FROM golang:1.26-alpine AS build
+FROM golang:1.26-alpine@sha256:4d2cf55d41880773be5cf6ad35fbdd53d3555d44e476a7892594482eac973bbe AS build
 WORKDIR /src
 COPY go.mod go.sum ./
 RUN go mod download
